@@ -18,11 +18,13 @@ Apache JMeter test plans for the public [OrangeHRM demo](https://opensource-demo
 | T02 | Log in |
 | T03 | Search employees |
 | T04 | Add employee |
-| T05 | View employee details |
+| T05 | View the added employee |
 | T06 | Delete employee |
 | T07 | Log out |
 
 T04–T06 sit under a Throughput Controller set to 50%.
+
+The login token and `empNumber` are extracted at run time.
 
 The plan also uses an HTTP Cookie Manager, Uniform Random Timers, response assertions, a 3-second duration assertion and CSV-driven data. It is currently configured for 1 user and 1 loop.
 
@@ -30,18 +32,11 @@ The plan also uses an HTTP Cookie Manager, Uniform Random Timers, response asser
 
 1. Install Java and [Apache JMeter](https://jmeter.apache.org/).
 2. Clone the repository.
-3. In **CSV Data Set Config**, set the filename to `data/employee-data.csv`.
-4. Run from the GUI for debugging, or from the command line:
+3. Run from the GUI for debugging, or from the command line:
 
 ```bash
 jmeter -n -t review-lab.jmx -l results.jtl -e -o report
 ```
-
-## Known limitations
-
-- The login `_token` is a recorded, hard-coded value. It needs to be extracted from the login page response (correlation).
-- `empNumber` is used by the delete request, but no extractor sets it.
-- The CSV path in the plan points to a local machine.
 
 ## Note
 
